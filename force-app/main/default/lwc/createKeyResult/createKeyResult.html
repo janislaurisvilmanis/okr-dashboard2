@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Create Key Result">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Key Result Name" value={name} onchange={handleNameChange}></lightning-input>
+            <lightning-combobox label="Objective" options={objectiveOptions} value={selectedObjectiveId} onchange={handleObjectiveChange}></lightning-combobox>
+            <lightning-input label="Completed Value" type="number" value={completedValue} onchange={handleCompletedValueChange}></lightning-input>
+            <lightning-button label="Create Key Result" onclick={createKeyResult}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

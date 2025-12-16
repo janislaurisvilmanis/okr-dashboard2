@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Create Objective">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Objective Name" value={objectiveName} onchange={handleNameChange}></lightning-input>
+            <lightning-input type="number" label="Objective Year" value={objectiveYear} onchange={handleYearChange}></lightning-input>
+            <lightning-record-edit-form object-api-name="Objective__c" onsuccess={handleSuccess}>
+                <lightning-input-field field-name="OwnerId"></lightning-input-field>
+                <lightning-button variant="brand" type="submit" label="Create Objective"></lightning-button>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>

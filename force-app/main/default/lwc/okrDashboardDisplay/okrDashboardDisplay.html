@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="OKR Dashboard">
+        <template if:true={objectives}>
+            <template for:each={objectives} for:item="objective">
+                <div key={objective.Id} class="slds-box slds-m-around_small">
+                    <p><strong>{objective.Name}</strong> ({objective.Status__c})</p>
+                    <p>Year: {objective.Objective_Year__c}</p>
+                    <template if:true={objective.Key_Results__r}>
+                        <ul>
+                            <template for:each={objective.Key_Results__r} for:item="kr">
+                                <li key={kr.Id}>
+                                    <strong>{kr.Name}</strong> — Value: {kr.Value__c}, Completed: {kr.Completed_Value__c}, Type: {kr.Type__c}
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </div>
+            </template>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>
